@@ -1,8 +1,6 @@
 # Counterparty Credit Risk & CVA Engine
 ### Exposure simulation, credit risk translation, and CVA pricing for an interest rate swap portfolio
 
-**Author:** Naman Ojha | FRM Part 1 | [LinkedIn](https://linkedin.com/in/naman-ojha)
-
 ---
 
 ## What this is
@@ -18,30 +16,13 @@ The project covers the full chain a CCR analyst works through:
 3. **Translate a credit view into a PD** — convert counterparty fundamentals (leverage, coverage ratios) into a rating bucket and default probability term structure
 4. **Price the counterparty risk** — combine exposure and credit risk into a CVA charge, and show how collateral (CSA) terms change the answer
 
-This is deliberately built as a **prototype/demonstration engine**, not a production
-system — see [Scope & Assumptions](#scope-and-honest-assumptions) below for exactly
-where I simplified and why, and what a production implementation would add.
 
 ---
 
-## Why I built this
-
-My background is in consumer credit risk strategy (Citi, Axis Bank) — stress testing,
-loss forecasting, and portfolio risk management, but for retail unsecured lending, not
-wholesale/markets counterparties. I wanted to prove to myself (and demonstrate to
-anyone evaluating me for a CCR, CVA, or markets credit risk role) that the underlying
-skill — translating uncertainty into a quantified risk number that informs a decision —
-transfers, even though the asset class and tooling are different.
-
-The project also deliberately mirrors the two things a CCR/CVA analyst does in their
-first six months on a desk: build exposure simulation intuition, and learn to read a
-credit view out of a counterparty's financials. I paired this with a separate internal
-credit rating exercise (Tata Steel, available on request) to practice the second half
-end-to-end.
 
 ---
 
-## Results (headline numbers)
+## Results 
 
 **Trade:** 5-year USD fixed-for-floating interest rate swap, $50mm notional, bank pays fixed at 4.50%
 
@@ -117,11 +98,6 @@ mean-reverting, fan-out behavior that drives the exposure simulation.
 
 ---
 
-## Scope and honest assumptions
-
-I'd rather be upfront about every simplification than have it surface as a surprise in
-an interview. None of these are mistakes — they're conscious scoping decisions for a
-~weekend portfolio piece, and I can speak to what each one would take to remove:
 
 | Simplification | What a production engine would do instead |
 |---|---|
@@ -149,7 +125,7 @@ ccr-cva-project/
 └── README.md
 ```
 
-## Running it
+## Running 
 
 ```bash
 pip install numpy pandas scipy matplotlib
@@ -158,11 +134,4 @@ python3 run_analysis.py   # runs the full simulation + CVA calc, prints results
 python3 make_plots.py     # generates the charts in output/
 ```
 
----
 
-## Related work
-
-This project pairs with a separate **internal credit rating exercise on Tata Steel**
-(full leverage/coverage/qualitative writeup, available on request), which this
-project's "Counterparty B" fundamentals are styled after — together they cover both
-halves of the CCR analyst skill set: quantifying exposure, and forming a credit view.
